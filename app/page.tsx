@@ -1,65 +1,80 @@
-import Image from "next/image";
+import Link from "next/link";
+import { DOMAINS } from "@/lib/scenarios";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ maxWidth: 960, margin: "0 auto", padding: "48px 24px" }}>
+      {/* Hero */}
+      <div style={{ marginBottom: 48 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+          <span style={{ background: "#0052cc", color: "white", padding: "4px 10px", borderRadius: 3, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>Beta</span>
+          <span style={{ color: "#6b778c", fontSize: 13 }}>AI Platform Technical PM Training</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 style={{ fontSize: 36, fontWeight: 700, color: "#172b4d", marginBottom: 16, letterSpacing: "-0.02em" }}>
+          Write Technical Jira Stories<br />for AI Platform Work
+        </h1>
+        <p style={{ fontSize: 17, color: "#42526e", maxWidth: 560, lineHeight: 1.6, marginBottom: 32 }}>
+          Practice writing production-quality technical stories and epics across AI domains.
+          Get instant AI feedback tailored to enterprise AI platform PM roles.
+        </p>
+        <div style={{ display: "flex", gap: 12 }}>
+          <Link href="/practice" style={{ background: "#0052cc", color: "white", padding: "10px 20px", borderRadius: 3, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>
+            Start Practicing →
+          </Link>
+          <Link href="/reference" style={{ background: "white", color: "#0052cc", border: "2px solid #0052cc", padding: "10px 20px", borderRadius: 3, fontWeight: 600, textDecoration: "none", fontSize: 15 }}>
+            Reference Guide
+          </Link>
         </div>
-      </main>
+      </div>
+
+      {/* Stats bar */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16, marginBottom: 48 }}>
+        {[
+          { num: "8", label: "Practice Scenarios" },
+          { num: "6", label: "AI Domains Covered" },
+          { num: "AI", label: "Powered Feedback" },
+          { num: "∞", label: "Practice Sessions" },
+        ].map((s) => (
+          <div key={s.label} style={{ background: "white", border: "1px solid #dfe1e6", borderRadius: 4, padding: "20px 16px", textAlign: "center" }}>
+            <div style={{ fontSize: 28, fontWeight: 700, color: "#0052cc", marginBottom: 4 }}>{s.num}</div>
+            <div style={{ fontSize: 12, color: "#6b778c", textTransform: "uppercase", letterSpacing: "0.04em", fontWeight: 600 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Domain grid */}
+      <div style={{ marginBottom: 48 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#172b4d", marginBottom: 20 }}>AI Domains Covered</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+          {DOMAINS.map((d) => (
+            <Link key={d.id} href={`/practice?domain=${d.id}`} style={{ textDecoration: "none" }}>
+              <div style={{ background: "white", border: "1px solid #dfe1e6", borderRadius: 4, padding: "16px 20px", cursor: "pointer" }}>
+                <div style={{ fontSize: 24, marginBottom: 8 }}>{d.icon}</div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: "#172b4d", marginBottom: 4 }}>{d.label}</div>
+                <div style={{ fontSize: 12, color: "#6b778c" }}>Practice scenarios →</div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* How it works */}
+      <div style={{ background: "white", border: "1px solid #dfe1e6", borderRadius: 4, padding: "32px" }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: "#172b4d", marginBottom: 24 }}>How It Works</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }}>
+          {[
+            { step: "1", title: "Pick a Scenario", desc: "Choose from realistic enterprise AI platform scenarios across 6 domains — all inspired by actual financial services AI work." },
+            { step: "2", title: "Write Your Story", desc: "Fill out a full Jira story: title, user story, acceptance criteria, definition of done, technical constraints, and personas." },
+            { step: "3", title: "Get AI Feedback", desc: "Claude evaluates your story like a senior Technical PM. Get a score, specific strengths, improvement examples, and a rewritten AC section." },
+          ].map((s) => (
+            <div key={s.step}>
+              <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#0052cc", color: "white", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, marginBottom: 12 }}>{s.step}</div>
+              <h3 style={{ fontSize: 15, fontWeight: 600, color: "#172b4d", marginBottom: 8 }}>{s.title}</h3>
+              <p style={{ fontSize: 13, color: "#6b778c", lineHeight: 1.5 }}>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

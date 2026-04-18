@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --jira-blue: #0052cc;
+  --jira-blue-dark: #0747a6;
+  --jira-blue-light: #deebff;
+  --jira-sidebar: #f4f5f7;
+  --jira-border: #dfe1e6;
+  --jira-text: #172b4d;
+  --jira-text-muted: #6b778c;
+  --jira-success: #00875a;
+  --jira-warning: #ff8b00;
+  --jira-danger: #de350b;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+  color: var(--jira-text);
+  background: #f4f5f7;
+}
+
+.jira-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--jira-border);
+  border-radius: 3px;
+  font-size: 14px;
+  color: var(--jira-text);
+  background: white;
+  transition: border-color 0.15s;
+  outline: none;
+}
+
+.jira-input:focus {
+  border-color: var(--jira-blue);
+  box-shadow: 0 0 0 2px rgba(0,82,204,0.2);
+}
+
+.jira-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--jira-border);
+  border-radius: 3px;
+  font-size: 14px;
+  color: var(--jira-text);
+  background: white;
+  transition: border-color 0.15s;
+  outline: none;
+  resize: vertical;
+  min-height: 90px;
+  font-family: inherit;
+}
+
+.jira-textarea:focus {
+  border-color: var(--jira-blue);
+  box-shadow: 0 0 0 2px rgba(0,82,204,0.2);
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
 }
